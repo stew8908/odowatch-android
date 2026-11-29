@@ -59,6 +59,8 @@
     <string name="signup_username_required">Please enter a username</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
+    <string name="verify_password">Verify Password</string>
+    <string name="passwords_do_not_match">Passwords Do not Match</string>
     <string name="no_account">Don\'t have an account? Sign Up</string>
     <string name="already_have_account">Already have an account? Login</string>
     <string name="sign_out">Sign Out</string>

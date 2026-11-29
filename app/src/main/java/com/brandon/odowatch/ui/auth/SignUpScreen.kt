@@ -37,6 +37,7 @@ fun SignUpScreen(
     var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var verifyPassword by remember { mutableStateOf(value = "") }
     val context = LocalContext.current
 
     Column(
@@ -76,6 +77,16 @@ fun SignUpScreen(
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = verifyPassword,
+            onValueChange = { verifyPassword = it },
+            label = { Text(stringResource(R.string.verify_password)) },
+            modifier = Modifier.fillMaxWidth(),
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+        )
+
         Spacer(modifier = Modifier.height(24.dp))
         Button(
             onClick = {
@@ -83,6 +94,14 @@ fun SignUpScreen(
                     Toast.makeText(
                         context,
                         context.getString(R.string.signup_username_required),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                    return@Button
+                }
+                if (password != verifyPassword) {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.passwords_do_not_match),
                         Toast.LENGTH_SHORT,
                     ).show()
                     return@Button
