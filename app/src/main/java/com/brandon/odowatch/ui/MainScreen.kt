@@ -1,5 +1,6 @@
 package com.brandon.odowatch.ui
 
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -12,15 +13,13 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.brandon.odowatch.R
@@ -28,6 +27,7 @@ import com.brandon.odowatch.location.DriveTrackingCoordinator
 import com.brandon.odowatch.ui.auth.AuthViewModel
 import com.brandon.odowatch.ui.auth.LoginScreen
 import com.brandon.odowatch.ui.auth.SignUpScreen
+import com.brandon.odowatch.ui.profile.ProfileScreen
 import com.brandon.odowatch.ui.vehicles.VehiclesNavHost
 import com.brandon.odowatch.ui.vehicles.VehiclesViewModel
 
@@ -46,12 +46,12 @@ fun MainScreen(modifier: Modifier = Modifier) {
         if (showSignUp) {
             SignUpScreen(
                 viewModel = authViewModel,
-                onNavigateToLogin = { showSignUp = false }
+                onNavigateToLogin = { showSignUp = false },
             )
         } else {
             LoginScreen(
                 viewModel = authViewModel,
-                onNavigateToSignUp = { showSignUp = true }
+                onNavigateToSignUp = { showSignUp = true },
             )
         }
     } else {
@@ -62,13 +62,13 @@ fun MainScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun AppContent(
     authViewModel: AuthViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(MainTab.Vehicles) }
     val vehiclesViewModel: VehiclesViewModel = viewModel()
     val vehicles by vehiclesViewModel.vehicles.collectAsStateWithLifecycle()
     val revenueCatPro by authViewModel.revenueCatProActive.collectAsStateWithLifecycle()
-    val activity = LocalActivity.current as? ComponentActivity
+    val activity = LocalContext.current as? ComponentActivity
 
     DriveTrackingCoordinator(vehicles = vehicles)
 
@@ -119,7 +119,7 @@ private fun AppContent(
                 )
                 MainTab.Profile -> ProfileScreen(
                     authViewModel = authViewModel,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }

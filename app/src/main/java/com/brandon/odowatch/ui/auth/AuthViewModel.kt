@@ -1,5 +1,6 @@
 package com.brandon.odowatch.ui.auth
 
+import androidx.activity.ComponentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
@@ -7,6 +8,7 @@ import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
@@ -20,6 +22,16 @@ class AuthViewModel : ViewModel() {
 
     private val _profileUsername = MutableStateFlow<String?>(null)
     val profileUsername = _profileUsername.asStateFlow()
+
+    private val _revenueCatProActive = MutableStateFlow(false)
+    val revenueCatProActive: StateFlow<Boolean> = _revenueCatProActive.asStateFlow()
+
+    fun presentRevenueCatPaywall(
+        activity: ComponentActivity,
+        onResult: (Boolean) -> Unit = {},
+    ) {
+        onResult(_revenueCatProActive.value)
+    }
 
     init {
         auth.addAuthStateListener { firebaseAuth ->
